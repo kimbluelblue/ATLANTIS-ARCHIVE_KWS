@@ -1,0 +1,303 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'tlagksmf1@gmail.com'
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isValidExperimentLog(data) {
+      return data.keys().hasAll(['id', 'title', 'date', 'content', 'visibility', 'authorUid', 'createdAt'])
+        && data.keys().hasOnly(['id', 'title', 'date', 'author', 'content', 'visibility', 'authorUid', 'createdAt'])
+        && isValidId(data.id)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.date is string && data.date.size() >= 1 && data.date.size() <= 100
+        && (!('author' in data) || (data.author is string && data.author.size() >= 1 && data.author.size() <= 80))
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 20000
+        && data.visibility == 'public'
+        && data.authorUid is string && data.authorUid == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidTimelineEvent(data) {
+      return data.keys().hasAll([
+          'id', 'depthMeters', 'zoneName', 'period', 'dateIdentifier',
+          'title', 'summary', 'details', 'isMilestone', 'visibility', 'authorUid', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'depthMeters', 'zoneName', 'period', 'dateIdentifier',
+          'title', 'summary', 'details', 'imageUrl', 'relatedLogIds', 'isMilestone', 'visibility', 'authorUid', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.depthMeters is number && data.depthMeters >= 0 && data.depthMeters <= 20000
+        && data.zoneName is string && data.zoneName.size() >= 1 && data.zoneName.size() <= 150
+        && data.period is string && data.period.size() >= 1 && data.period.size() <= 120
+        && data.dateIdentifier is string && data.dateIdentifier.size() >= 1 && data.dateIdentifier.size() <= 120
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.summary is string && data.summary.size() >= 0 && data.summary.size() <= 500
+        && data.details is string && data.details.size() >= 0 && data.details.size() <= 20000
+        && (!('imageUrl' in data) || (
+          data.imageUrl is string
+          && data.imageUrl.size() <= 500000
+          && (
+            data.imageUrl == ''
+            || data.imageUrl.matches('^https://[^\\s]+$')
+            || data.imageUrl.matches('^/(src/)?assets/[a-zA-Z0-9_/\\.\\-]+\\.(jpg|jpeg|png|webp|gif)$')
+            || data.imageUrl.matches('^data:image/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$')
+          )
+        ))
+        && (!('relatedLogIds' in data) || (
+          data.relatedLogIds is list
+          && data.relatedLogIds.size() <= 30
+          && (data.relatedLogIds.size() == 0 || isValidId(data.relatedLogIds[0]))
+        ))
+        && data.isMilestone is bool
+        && data.visibility in ['public', 'deleted']
+        && data.authorUid is string && data.authorUid == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidRelationEntry(data) {
+      return data.keys().hasAll([
+          'id', 'name', 'role', 'relationToKim', 'affiliation', 'stance',
+          'description', 'x', 'y', 'edgeSource', 'edgeLabel', 'edgeType',
+          'visibility', 'authorUid', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'name', 'nameEn', 'role', 'birth', 'occupation', 'imageUrl',
+          'relationToKim', 'affiliation', 'stance',
+          'description', 'innerThought', 'innerThoughtLocked', 'innerThoughtPasscode',
+          'relatedLogIds',
+          'x', 'y', 'edgeSource', 'edgeLabel', 'edgeType',
+          'visibility', 'authorUid', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && (!('nameEn' in data) || (data.nameEn is string && data.nameEn.size() <= 100))
+        && data.role is string && data.role.size() >= 1 && data.role.size() <= 120
+        && (!('birth' in data) || (data.birth is string && data.birth.size() <= 100))
+        && (!('occupation' in data) || (data.occupation is string && data.occupation.size() <= 120))
+        && (!('imageUrl' in data) || (
+          data.imageUrl is string
+          && data.imageUrl.size() <= 500000
+          && (
+            data.imageUrl == ''
+            || data.imageUrl.matches('^https://[^\\s]+$')
+            || data.imageUrl.matches('^/(src/)?assets/[a-zA-Z0-9_/\\.\\-]+\\.(jpg|jpeg|png|webp|gif)$')
+            || data.imageUrl.matches('^data:image/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$')
+          )
+        ))
+        && data.relationToKim is string && data.relationToKim.size() >= 1 && data.relationToKim.size() <= 150
+        && data.affiliation is string && data.affiliation.size() >= 1 && data.affiliation.size() <= 120
+        && data.stance in ['cooperative', 'neutral', 'guarded', 'unknown']
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 10000
+        && (!('innerThought' in data) || (data.innerThought is string && data.innerThought.size() <= 10000))
+        && (!('innerThoughtLocked' in data) || data.innerThoughtLocked is bool)
+        && (!('innerThoughtPasscode' in data) || (data.innerThoughtPasscode is string && data.innerThoughtPasscode.size() <= 30))
+        && (!('relatedLogIds' in data) || (
+          data.relatedLogIds is list
+          && data.relatedLogIds.size() <= 30
+          && (data.relatedLogIds.size() == 0 || isValidId(data.relatedLogIds[0]))
+        ))
+        && data.x is number && data.x >= 0 && data.x <= 100
+        && data.y is number && data.y >= 0 && data.y <= 100
+        && isValidId(data.edgeSource)
+        && data.edgeLabel is string && data.edgeLabel.size() >= 1 && data.edgeLabel.size() <= 60
+        && data.edgeType in ['solid', 'dashed', 'pulse']
+        && data.visibility == 'public'
+        && data.authorUid is string && data.authorUid == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidArchiveLog(data) {
+      return data.keys().hasAll([
+          'id', 'code', 'title', 'date', 'category', 'classification',
+          'preview', 'content', 'author', 'visibility', 'authorUid', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'code', 'title', 'subtitle', 'date', 'dateSortKey', 'category', 'classification',
+          'preview', 'content', 'blocks', 'youtubeUrl', 'depthRecorded', 'author', 'visibility', 'authorUid', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.code is string && data.code.size() >= 1 && data.code.size() <= 60
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 200))
+        && data.date is string && data.date.size() >= 1 && data.date.size() <= 100
+        && (!('dateSortKey' in data) || data.dateSortKey is number)
+        && data.category in ['자서전', '인물 비망록', '3325']
+        && data.classification in ['PUBLIC', 'RESTRICTED', 'CONFIDENTIAL', 'ARCHIVAL']
+        && data.preview is string && data.preview.size() >= 1 && data.preview.size() <= 300
+        && data.content is list
+        && data.content.size() >= 1 && data.content.size() <= 50
+        && data.content[0] is string && data.content[0].size() >= 1 && data.content[0].size() <= 10000
+        && (!('blocks' in data) || (
+          data.blocks is list
+          && data.blocks.size() <= 200
+          && (data.blocks.size() == 0 || data.blocks[0] is map)
+        ))
+        && (!('youtubeUrl' in data) || (data.youtubeUrl is string && data.youtubeUrl.size() <= 300))
+        && (!('depthRecorded' in data) || (data.depthRecorded is string && data.depthRecorded.size() <= 60))
+        && data.author is string && data.author.size() >= 1 && data.author.size() <= 80
+        && data.visibility == 'public'
+        && data.authorUid is string && data.authorUid == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidArchiveLogMedia(data, logId) {
+      return data.keys().hasAll([
+          'id', 'logId', 'mediaGroupId', 'chunkIndex', 'totalChunks',
+          'mimeType', 'data', 'visibility', 'authorUid', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'logId', 'mediaGroupId', 'chunkIndex', 'totalChunks',
+          'mimeType', 'data', 'visibility', 'authorUid', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.logId) && data.logId == logId
+        && isValidId(data.mediaGroupId)
+        && data.chunkIndex is number && data.chunkIndex >= 0 && data.chunkIndex <= 50
+        && data.totalChunks is number && data.totalChunks >= 1 && data.totalChunks <= 50
+        && data.mimeType in ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+        && data.data is string && data.data.size() >= 1 && data.data.size() <= 750000
+        && data.visibility == 'public'
+        && data.authorUid is string && data.authorUid == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    match /experimentLogs/{logId} {
+      allow get: if isValidId(logId) && existing().visibility == 'public';
+      allow list: if resource.data.visibility == 'public';
+      allow create: if isVerifiedAdmin()
+        && isValidId(logId)
+        && isValidExperimentLog(incoming())
+        && incoming().id == logId
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedAdmin()
+        && isValidId(logId)
+        && isValidExperimentLog(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'date', 'author', 'content']);
+      allow delete: if isVerifiedAdmin() && isValidId(logId);
+    }
+
+    match /timelineEvents/{eventId} {
+      allow get: if isValidId(eventId) && existing().visibility in ['public', 'deleted'];
+      allow list: if resource.data.visibility in ['public', 'deleted'];
+      allow create: if isVerifiedAdmin()
+        && isValidId(eventId)
+        && isValidTimelineEvent(incoming())
+        && incoming().id == eventId
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedAdmin()
+        && isValidId(eventId)
+        && isValidTimelineEvent(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'depthMeters', 'zoneName', 'period', 'dateIdentifier', 'title', 'summary', 'details', 'imageUrl', 'relatedLogIds', 'isMilestone', 'visibility'
+        ]);
+      allow delete: if isVerifiedAdmin() && isValidId(eventId);
+    }
+
+    match /relationEntries/{entryId} {
+      allow get: if isValidId(entryId) && existing().visibility == 'public';
+      allow list: if resource.data.visibility == 'public';
+      allow create: if isVerifiedAdmin()
+        && isValidId(entryId)
+        && isValidRelationEntry(incoming())
+        && incoming().id == entryId
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedAdmin()
+        && isValidId(entryId)
+        && isValidRelationEntry(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'nameEn', 'role', 'birth', 'occupation', 'imageUrl',
+          'relationToKim', 'affiliation', 'stance',
+          'description', 'innerThought', 'innerThoughtLocked', 'innerThoughtPasscode',
+          'relatedLogIds',
+          'x', 'y', 'edgeSource', 'edgeLabel', 'edgeType'
+        ]);
+      allow delete: if isVerifiedAdmin() && isValidId(entryId);
+    }
+
+    match /archiveLogs/{logId} {
+      allow get: if isValidId(logId) && existing().visibility == 'public';
+      allow list: if resource.data.visibility == 'public';
+      allow create: if isVerifiedAdmin()
+        && isValidId(logId)
+        && isValidArchiveLog(incoming())
+        && incoming().id == logId
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedAdmin()
+        && isValidId(logId)
+        && isValidArchiveLog(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'code', 'title', 'subtitle', 'date', 'dateSortKey', 'category',
+          'classification', 'preview', 'content', 'blocks', 'youtubeUrl', 'depthRecorded', 'author'
+        ]);
+      allow delete: if isVerifiedAdmin() && isValidId(logId);
+
+      match /media/{mediaId} {
+        allow get: if isValidId(logId)
+          && isValidId(mediaId)
+          && existing().visibility == 'public'
+          && existing().logId == logId;
+        allow list: if resource.data.visibility == 'public'
+          && resource.data.logId == logId;
+        allow create: if isVerifiedAdmin()
+          && isValidId(logId)
+          && isValidId(mediaId)
+          && isValidArchiveLogMedia(incoming(), logId)
+          && incoming().id == mediaId
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/archiveLogs/$(logId));
+        allow update: if false;
+        allow delete: if isVerifiedAdmin() && isValidId(logId) && isValidId(mediaId);
+      }
+    }
+
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+  }
+}

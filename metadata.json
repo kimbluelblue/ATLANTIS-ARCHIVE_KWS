@@ -1,0 +1,6 @@
+{
+  "name": "ATLANTIS ARCHIVE // 김우석",
+  "description": "아틀란티스 세계관의 오리지널 캐릭터 김우석을 위한 모바일 퍼스트 세계관 자료 아카이브 및 연구 기록실",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

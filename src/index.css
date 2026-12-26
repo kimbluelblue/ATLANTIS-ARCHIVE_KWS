@@ -1,0 +1,541 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Noto Serif KR', Georgia, serif;
+    --font-novel: 'Noto Serif KR', Georgia, serif;
+    --font-heading: var(--font-serif);
+    --font-poetic: var(--font-serif);
+    --font-luxury-kr: var(--font-serif);
+    --font-mono: var(--font-sans);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0e7bc4;
+    color: #0c2d48;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: 0.03em;
+  }
+
+  .font-novel {
+    font-family: var(--font-novel);
+    letter-spacing: -0.03em;
+    word-spacing: -0.02em;
+    font-feature-settings: "palt" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-poetic {
+    font-family: var(--font-poetic);
+  }
+
+  .font-luxury-kr {
+    font-family: var(--font-luxury-kr);
+  }
+
+  .font-mono-numbers {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Safe Area Inset Helpers */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+}
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+
+/* Sunlit Ocean Gradients */
+.bg-deep-gradient {
+  background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 35%, #0284c7 70%, #0369a1 100%);
+}
+
+/* Subtle Caustic & Water Effect */
+@keyframes waterRays {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateY(0) scale(1) skewX(0deg);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translateY(-8px) scale(1.04) skewX(2deg);
+  }
+}
+
+.animate-water-rays {
+  animation: waterRays 9s ease-in-out infinite;
+}
+
+/* Fluttering White & Ocean-Blue Petals */
+@keyframes petalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) rotate(0deg) scale(0.85);
+  }
+  18% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(14px, 140px, 0) rotate(135deg) scale(1);
+  }
+  82% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-10px, 310px, 0) rotate(260deg) scale(0.75);
+  }
+}
+
+.animate-petal-drift {
+  animation-name: petalDrift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Abyssal Blue Jellyfish Gentle Swim & Tentacle Sway */
+@keyframes jellyfishFloat {
+  0%, 100% {
+    transform: translate3d(-18px, 2px, 0) rotate(-4.5deg);
+  }
+  25% {
+    transform: translate3d(8px, -13px, 0) rotate(3.8deg);
+  }
+  50% {
+    transform: translate3d(22px, -3px, 0) rotate(5.5deg);
+  }
+  75% {
+    transform: translate3d(-6px, -11px, 0) rotate(-3.2deg);
+  }
+}
+
+@keyframes jellyfishBellPulse {
+  0%, 100% {
+    transform: scaleX(1.05) scaleY(0.94);
+  }
+  42% {
+    transform: scaleX(0.93) scaleY(1.07);
+  }
+}
+
+@keyframes jellyfishAura {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+@keyframes tentacleSwayA {
+  0%, 100% {
+    transform: rotate(-6deg) skewX(-4deg) scaleY(0.98);
+  }
+  50% {
+    transform: rotate(6.5deg) skewX(4.5deg) scaleY(1.03);
+  }
+}
+
+@keyframes tentacleSwayB {
+  0%, 100% {
+    transform: rotate(6deg) skewX(4deg) scaleY(1.02);
+  }
+  50% {
+    transform: rotate(-6.5deg) skewX(-4.5deg) scaleY(0.97);
+  }
+}
+
+.animate-jellyfish-float {
+  animation: jellyfishFloat 9.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-jellyfish-bell {
+  animation: jellyfishBellPulse 3.3s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-jellyfish-aura {
+  animation: jellyfishAura 3.3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-tentacle-sway-a {
+  animation: tentacleSwayA 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-tentacle-sway-b {
+  animation: tentacleSwayB 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Abyssal Blue & White Glowing Dust Motes */
+@keyframes abyssDustDriftA {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+  35% {
+    opacity: 0.95;
+    transform: translate3d(10px, -16px, 0) scale(1.15);
+  }
+  70% {
+    opacity: 0.6;
+    transform: translate3d(-8px, -28px, 0) scale(0.95);
+  }
+}
+
+@keyframes abyssDustDriftB {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  40% {
+    opacity: 0.9;
+    transform: translate3d(-12px, -14px, 0) scale(1.1);
+  }
+  75% {
+    opacity: 0.55;
+    transform: translate3d(9px, -24px, 0) scale(0.8);
+  }
+}
+
+.animate-abyss-dust-a {
+  animation-name: abyssDustDriftA;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.animate-abyss-dust-b {
+  animation-name: abyssDustDriftB;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Night Sea Card: Crescent Moon, Twinkling Stars & Lapping Waves */
+@keyframes moonTwinkle {
+  0%, 100% {
+    opacity: 0.88;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.14;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes shoreWaveLapA {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translate3d(-4px, -6px, 0) scaleY(0.94);
+  }
+  45% {
+    opacity: 0.96;
+    transform: translate3d(5px, 9px, 0) scaleY(1.06);
+  }
+}
+
+@keyframes shoreWaveLapB {
+  0%, 100% {
+    opacity: 0.42;
+    transform: translate3d(5px, -4px, 0) scaleY(0.96);
+  }
+  52% {
+    opacity: 0.86;
+    transform: translate3d(-4px, 7px, 0) scaleY(1.05);
+  }
+}
+
+.animate-moon-twinkle {
+  animation: moonTwinkle 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-star-twinkle {
+  animation-name: starTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.animate-shore-wave-a {
+  animation: shoreWaveLapA 5.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-shore-wave-b {
+  animation: shoreWaveLapB 6.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Study Desk Log Card: Blue Tea Ripples, Page Flutter & Flower Breeze */
+@keyframes teaRippleExpand {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.34);
+  }
+  65% {
+    opacity: 0.62;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes teaWaveSlosh {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate3d(-7px, -3px, 0) scaleX(0.95) scaleY(1.04);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translate3d(8px, 3px, 0) scaleX(1.05) scaleY(0.96);
+  }
+}
+
+@keyframes bookPageFlutter {
+  0%, 100% {
+    opacity: 0.25;
+    transform: rotate(0deg) skewY(0deg) scaleY(1);
+  }
+  38% {
+    opacity: 0.68;
+    transform: rotate(-1.7deg) skewY(-1.2deg) scaleY(0.985);
+  }
+  72% {
+    opacity: 0.4;
+    transform: rotate(0.6deg) skewY(0.4deg) scaleY(1.005);
+  }
+}
+
+@keyframes deskGentlePetal {
+  0%, 100% {
+    opacity: 0.88;
+    transform: translate3d(-6px, -5px, 0) rotate(-7deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(14px, 12px, 0) rotate(9deg);
+  }
+}
+
+.animate-tea-ripple {
+  animation: teaRippleExpand 3.4s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-tea-slosh {
+  animation: teaWaveSlosh 3.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-page-flutter {
+  animation: bookPageFlutter 5.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-desk-breeze-petal {
+  animation: deskGentlePetal 6.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Rising Subtle White Tea Steam Wisps */
+@keyframes teaSteamRiseA {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scaleX(0.88);
+  }
+  25% {
+    opacity: 0.62;
+  }
+  65% {
+    opacity: 0.36;
+    transform: translate3d(9px, -34px, 0) scaleX(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-6px, -78px, 0) scaleX(1.25);
+  }
+}
+
+@keyframes teaSteamRiseB {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scaleX(0.92);
+  }
+  28% {
+    opacity: 0.54;
+  }
+  68% {
+    opacity: 0.32;
+    transform: translate3d(-10px, -36px, 0) scaleX(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(8px, -82px, 0) scaleX(1.28);
+  }
+}
+
+.animate-tea-steam-a {
+  animation-name: teaSteamRiseA;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.animate-tea-steam-b {
+  animation-name: teaSteamRiseB;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Q&A Card: Floating Glass Bottle Letter & Underwater Air Bubbles */
+@keyframes bottleFloatBob {
+  0%, 100% {
+    transform: translate3d(-6px, 5px, 0) rotate(-3.5deg);
+  }
+  35% {
+    transform: translate3d(7px, -9px, 0) rotate(3.8deg);
+  }
+  68% {
+    transform: translate3d(2px, -1px, 0) rotate(-1.2deg);
+  }
+}
+
+@keyframes qnaBubbleRiseA {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.84);
+  }
+  18% {
+    opacity: 0.9;
+  }
+  55% {
+    opacity: 0.85;
+    transform: translate3d(-7px, -42px, 0) scale(1);
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(5px, -112px, 0) scale(1.06);
+  }
+}
+
+@keyframes qnaBubbleRiseB {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.88);
+  }
+  20% {
+    opacity: 0.88;
+  }
+  58% {
+    opacity: 0.82;
+    transform: translate3d(8px, -46px, 0) scale(1.02);
+  }
+  88% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-6px, -118px, 0) scale(1.08);
+  }
+}
+
+.animate-bottle-bob {
+  animation: bottleFloatBob 7.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-qna-bubble-a {
+  animation-name: qnaBubbleRiseA;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.animate-qna-bubble-b {
+  animation-name: qnaBubbleRiseB;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Luminous Sea-Glass Cards */
+.archival-border {
+  border: 1px solid rgba(186, 230, 253, 0.85);
+}
+
+.archival-border-active {
+  border: 1px solid rgba(14, 165, 233, 0.8);
+  box-shadow: 0 4px 20px -2px rgba(2, 132, 199, 0.25);
+}
+
+.archival-card {
+  background: rgba(244, 250, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(224, 242, 254, 0.9);
+}
+
+.archival-sheet {
+  background: rgba(248, 252, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(186, 230, 253, 0.9);
+}
+
+/* Custom scrollbar for archives */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #e0f2fe;
+}
+::-webkit-scrollbar-thumb {
+  background: #38bdf8;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0284c7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

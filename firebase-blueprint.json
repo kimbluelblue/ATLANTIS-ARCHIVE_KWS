@@ -1,0 +1,543 @@
+{
+  "entities": {
+    "ExperimentLog": {
+      "title": "ExperimentLog",
+      "description": "Abyssal secret lab experiment log entry created by the archive admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document identifier",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Experiment log title",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "date": {
+          "type": "string",
+          "description": "Recorded date or era label",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "author": {
+          "type": "string",
+          "description": "Optional author name displayed on the experiment log list",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "content": {
+          "type": "string",
+          "description": "Experiment log body content supporting bracket highlights",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Public archive visibility flag"
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "Admin Firebase UID",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": ["id", "title", "date", "content", "visibility", "authorUid", "createdAt"]
+    },
+    "TimelineEvent": {
+      "title": "TimelineEvent",
+      "description": "Chronological ocean-depth event entry added by the archive admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document identifier",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "depthMeters": {
+          "type": "number",
+          "description": "Ocean depth in meters (0-20000)"
+        },
+        "zoneName": {
+          "type": "string",
+          "description": "Ocean depth zone name",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "period": {
+          "type": "string",
+          "description": "Era or period label",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dateIdentifier": {
+          "type": "string",
+          "description": "Chronological identifier",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "description": "Event title",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short summary (optional)",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "details": {
+          "type": "string",
+          "description": "Detailed event description (optional)",
+          "minLength": 0,
+          "maxLength": 20000
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Optional single 16:9 attached image (compressed data URL, HTTPS URL, or local asset path)",
+          "minLength": 0,
+          "maxLength": 500000
+        },
+        "relatedLogIds": {
+          "type": "array",
+          "description": "Optional list of attached archive log IDs related to this timeline event (max 30)"
+        },
+        "isMilestone": {
+          "type": "boolean",
+          "description": "Whether this event is a major milestone"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "deleted"],
+          "description": "Public visibility or soft-delete tombstone flag"
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "Admin Firebase UID",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "depthMeters",
+        "zoneName",
+        "period",
+        "dateIdentifier",
+        "title",
+        "summary",
+        "details",
+        "isMilestone",
+        "visibility",
+        "authorUid",
+        "createdAt"
+      ]
+    },
+    "RelationEntry": {
+      "title": "RelationEntry",
+      "description": "Character relationship node and connecting edge stored atomically.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Node identifier",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Character name",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "nameEn": {
+          "type": "string",
+          "description": "Optional English name or alias",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "description": "Character role label",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "birth": {
+          "type": "string",
+          "description": "Birth date or year",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "occupation": {
+          "type": "string",
+          "description": "Character occupation",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Optional single character portrait image (compressed data URL, HTTPS URL, or local asset path)",
+          "minLength": 0,
+          "maxLength": 500000
+        },
+        "relationToKim": {
+          "type": "string",
+          "description": "Relationship summary to Kim Woo-seok",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "affiliation": {
+          "type": "string",
+          "description": "Organization or affiliation",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "stance": {
+          "type": "string",
+          "enum": ["cooperative", "neutral", "guarded", "unknown"],
+          "description": "Relationship stance"
+        },
+        "description": {
+          "type": "string",
+          "description": "Surface relationship description visible publicly",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "innerThought": {
+          "type": "string",
+          "description": "Hidden inner thoughts or true relationship details",
+          "minLength": 0,
+          "maxLength": 10000
+        },
+        "innerThoughtLocked": {
+          "type": "boolean",
+          "description": "Whether innerThought is locked behind a passcode"
+        },
+        "innerThoughtPasscode": {
+          "type": "string",
+          "description": "Optional passcode required to view locked innerThought",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "relatedLogIds": {
+          "type": "array",
+          "description": "Optional list of attached archive log IDs related to this character (max 30)"
+        },
+        "x": {
+          "type": "number",
+          "description": "Canvas X percentage (0-100)"
+        },
+        "y": {
+          "type": "number",
+          "description": "Canvas Y percentage (0-100)"
+        },
+        "edgeSource": {
+          "type": "string",
+          "description": "Source node ID for connecting edge",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "edgeLabel": {
+          "type": "string",
+          "description": "Edge label",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "edgeType": {
+          "type": "string",
+          "enum": ["solid", "dashed", "pulse"],
+          "description": "Edge line style"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Public archive visibility flag"
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "Admin Firebase UID",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "role",
+        "relationToKim",
+        "affiliation",
+        "stance",
+        "description",
+        "x",
+        "y",
+        "edgeSource",
+        "edgeLabel",
+        "edgeType",
+        "visibility",
+        "authorUid",
+        "createdAt"
+      ]
+    },
+    "ArchiveLog": {
+      "title": "ArchiveLog",
+      "description": "Research or archival document log added by the archive admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document identifier",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "description": "Archival document code",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "description": "Log title",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Optional log subtitle displayed beneath title",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "date": {
+          "type": "string",
+          "description": "Recorded date",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "dateSortKey": {
+          "type": "number",
+          "description": "Chronological numeric sort key parsed from recorded date"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["자서전", "인물 비망록", "3325"],
+          "description": "Log category"
+        },
+        "classification": {
+          "type": "string",
+          "enum": ["PUBLIC", "RESTRICTED", "CONFIDENTIAL", "ARCHIVAL"],
+          "description": "Security classification"
+        },
+        "preview": {
+          "type": "string",
+          "description": "Preview excerpt",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "content": {
+          "type": "array",
+          "description": "Array of paragraph strings (max 50 paragraphs)"
+        },
+        "blocks": {
+          "type": "array",
+          "description": "Structured rich content blocks (text with fontSize/inline styles and image references, max 200 blocks)"
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "description": "Optional YouTube BGM URL attached to the log",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "depthRecorded": {
+          "type": "string",
+          "description": "Optional depth marker",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "author": {
+          "type": "string",
+          "description": "Author name",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Public archive visibility flag"
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "Admin Firebase UID",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "title",
+        "date",
+        "category",
+        "classification",
+        "preview",
+        "content",
+        "author",
+        "visibility",
+        "authorUid",
+        "createdAt"
+      ]
+    },
+    "ArchiveLogMedia": {
+      "title": "ArchiveLogMedia",
+      "description": "Chunked photo or animated GIF attachment stored under an archive log.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Chunk document identifier",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "logId": {
+          "type": "string",
+          "description": "Parent archive log ID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mediaGroupId": {
+          "type": "string",
+          "description": "Logical media attachment ID grouping chunks",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chunkIndex": {
+          "type": "number",
+          "description": "Zero-based chunk index (0-50)"
+        },
+        "totalChunks": {
+          "type": "number",
+          "description": "Total number of chunks (1-50)"
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/png", "image/webp", "image/gif"],
+          "description": "Media MIME type"
+        },
+        "data": {
+          "type": "string",
+          "description": "Base64 data URL chunk",
+          "minLength": 1,
+          "maxLength": 750000
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Public archive visibility flag"
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "Admin Firebase UID",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "logId",
+        "mediaGroupId",
+        "chunkIndex",
+        "totalChunks",
+        "mimeType",
+        "data",
+        "visibility",
+        "authorUid",
+        "createdAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Explicit admin allowlist record keyed by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Admin UID",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Assigned role"
+        }
+      },
+      "required": ["uid", "role"]
+    }
+  },
+  "firestore": {
+    "/experimentLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ExperimentLog" },
+      "description": "Publicly readable, admin-writable secret lab experiment log entries."
+    },
+    "/timelineEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/TimelineEvent" },
+      "description": "Publicly readable, admin-writable chronological depth events."
+    },
+    "/relationEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/RelationEntry" },
+      "description": "Publicly readable, admin-writable character relationship entries."
+    },
+    "/archiveLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ArchiveLog" },
+      "description": "Publicly readable, admin-writable research and archive logs."
+    },
+    "/archiveLogs/{logId}/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/ArchiveLogMedia" },
+      "description": "Publicly readable, admin-writable chunked photo and GIF attachments for archive logs."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Optional UID-based admin role lookup documents."
+    }
+  }
+}
