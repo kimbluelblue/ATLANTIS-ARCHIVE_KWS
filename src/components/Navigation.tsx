@@ -80,7 +80,7 @@ export const Navigation: React.FC<NavigationProps> = ({
           <WaveLogo
             variant={isAbyssal ? 'ocean-light' : 'ocean-blue'}
             className="w-9 h-9 shrink-0 drop-shadow-xs"
-            ariaLabel="Atlantis Archive 로고"
+            ariaLabel="Atlanties Archive 로고"
           />
           <span
             className={`font-heading font-bold text-base tracking-[0.02em] transition-colors whitespace-nowrap ${
@@ -89,7 +89,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                 : 'text-[#0b2d4d] group-hover:text-sky-700'
             }`}
           >
-            ATLANTIS ARCHIVE
+            ATLANTIES ARCHIVE
           </span>
         </button>
 
@@ -234,14 +234,14 @@ export const Navigation: React.FC<NavigationProps> = ({
             <WaveLogo
               variant={isAbyssal ? 'ocean-light' : 'ocean-blue'}
               className="w-7 h-7 shrink-0"
-              ariaLabel="Atlantis Archive 로고"
+              ariaLabel="Atlanties Archive 로고"
             />
             <span
               className={`font-heading font-bold text-xs tracking-[0.02em] truncate ${
                 isAbyssal ? 'text-slate-100' : 'text-[#0b2d4d]'
               }`}
             >
-              ATLANTIS ARCHIVE
+              ATLANTIES ARCHIVE
             </span>
           </button>
         </div>

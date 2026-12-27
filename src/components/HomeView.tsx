@@ -187,12 +187,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <WaveLogo
               variant="ocean-light"
               className="w-full h-full transition-transform duration-300 group-hover:scale-105"
-              ariaLabel="Atlantis Archive Seal"
+              ariaLabel="Atlanties Archive Seal"
             />
           </div>
         </button>
         <h1 className="mt-2.5 font-heading text-lg sm:text-xl md:text-2xl font-bold tracking-[0.02em] text-white drop-shadow-[0_2px_10px_rgba(8,36,79,0.4)]">
-          ATLANTIS ARCHIVE
+          ATLANTIES ARCHIVE
         </h1>
       </div>
 

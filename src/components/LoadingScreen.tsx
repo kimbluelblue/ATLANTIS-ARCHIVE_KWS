@@ -394,7 +394,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoaded, onTapUnl
 
         {/* Title */}
         <h1 className="text-xl sm:text-2xl font-bold tracking-[0.02em] text-white font-heading text-center drop-shadow-sm">
-          ATLANTIS ARCHIVE
+          ATLANTIES ARCHIVE
         </h1>
 
         {/* Subtle hairline divider between Cinzel title and luxury Korean status */}

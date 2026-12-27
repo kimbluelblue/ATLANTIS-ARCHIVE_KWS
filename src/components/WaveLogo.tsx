@@ -13,7 +13,7 @@ export const WaveLogo: React.FC<WaveLogoProps> = ({
   variant = 'ocean-light',
   fillProgress,
   wavePhase = 0,
-  ariaLabel = 'Atlantis Archive 로고',
+  ariaLabel = 'Atlanties Archive 로고',
 }) => {
   const rawId = useId().replace(/:/g, '');
   const filterId = `waveKey_${rawId}`;
